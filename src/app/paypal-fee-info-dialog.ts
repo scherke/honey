@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 
@@ -6,6 +6,7 @@ import { MatDialogModule } from '@angular/material/dialog';
   selector: 'app-paypal-fee-info-dialog',
   standalone: true,
   imports: [MatDialogModule, MatButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h2 mat-dialog-title>PayPal-Gebühren</h2>
     <div mat-dialog-content>

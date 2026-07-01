@@ -1,5 +1,4 @@
 import { Component, signal, computed, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
@@ -7,13 +6,12 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
-import { CurrencyPipe } from '@angular/common';
 import { PaypalFeeInfoDialog } from './paypal-fee-info-dialog';
 import { version } from '../../package.json';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, MatButtonModule, MatInputModule, MatCardModule, MatFormFieldModule, MatIconModule, MatDialogModule, CurrencyPipe],
+  imports: [FormsModule, MatButtonModule, MatInputModule, MatCardModule, MatFormFieldModule, MatIconModule, MatDialogModule],
   template: `
       <mat-card>
         <h1>Honiggläser</h1>
