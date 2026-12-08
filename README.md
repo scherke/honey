@@ -1,59 +1,52 @@
 # HoneyPaypalMe
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+Small landing page for selling honey jars from a hobby apiary. It explains the price
+(6 € per jar) and forwards the buyer to a PayPal.me link.
 
-## Development server
+Built with Angular 22 (standalone, zoneless) and Angular Material (card + button only).
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Development
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Then open `http://localhost:4200/`. The page reloads automatically on changes.
+
+## Build & deployment
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+The production build is written to `docs/` (not `dist/`) with a relative base href,
+so the folder can be served directly by GitHub Pages ("Deploy from a branch" → `/docs`).
+Commit the rebuilt `docs/` together with the source changes.
 
-To build the project run:
+## Versioning
 
-```bash
-ng build
-```
+`version` in `package.json` follows `<year>.<ISO week>.<patch>` (e.g. `2026.50.0`)
+and is shown at the bottom of the page.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Project structure
 
-## Running unit tests
+| Path | Content |
+|---|---|
+| `src/app/app.ts` | The whole page: template, styles and PayPal link |
+| `src/app/app.config.ts` | Application providers |
+| `src/styles.scss`, `src/styles/` | Material theme, colors, Roboto font |
+| `public/` | Static assets (`biene.png`, also used as favicon) |
+| `docs/` | Build output for GitHub Pages |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Bundle size
 
-```bash
-ng test
-```
+The initial bundle is about 200 kB (≈50 kB transferred). To keep it small, only
+`MatCard` and `MatButton` are imported; there is no router and no icon font.
 
-## Running end-to-end tests
+The quantity selector and PayPal fee display are commented out in `app.ts`.
+To re-enable them, add back:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `MatIcon` and the icon font in `src/styles/fonts/_index.scss` (see git history),
+- `MatDialog` together with `paypal-fee-info-dialog.ts`,
+- `CurrencyPipe` and the `de` locale (`registerLocaleData` + `LOCALE_ID`) in `app.config.ts`.
