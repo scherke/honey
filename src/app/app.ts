@@ -1,4 +1,4 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { version } from '../../package.json';
@@ -22,34 +22,15 @@ import { version } from '../../package.json';
           </div>
         </div>
         <p class="thanks">Danke, dass du das regionale Hobby unterstützt!</p>
-      <!-- <div class="button-row">
-        <button mat-mini-fab (click)="decrement()" [disabled]="quantity() <= 1">
-          <mat-icon>remove</mat-icon>
+        <button mat-raised-button (click)="goToPayPal()">
+          weiter zu PayPal
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
         </button>
-        <span style="min-width: 40px; text-align: center; font-size: 1.2rem; display: inline-block;">{{ quantity() }}</span>
-        <button mat-mini-fab (click)="increment()" [disabled]="quantity() >= 3">
-          <mat-icon>add</mat-icon>
-        </button>
-      </div> -->
-      <!-- <div class="summary-row">
-        <span>Honig: <span id="quantity">{{ quantity() * 6 | currency:'EUR' }}</span></span>
-        <span class="paypal-fee">
-          <button mat-icon-button (click)="openPaypalFeeInfo()" aria-label="Info zu PayPal-Gebühren">
-            <mat-icon>info</mat-icon>
-          </button>
-          <span id="paypal-fee">PayPal-Gebühren: {{ paypalFee() | currency:'EUR' }}</span>
-        </span>
-        <span>Gesamtbetrag: <span id="total">{{ total() | currency:'EUR' }}</span></span>
-      </div> -->
-      <button mat-raised-button (click)="goToPayPal()">
-        weiter zu PayPal
-        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
-      </button>
-      <p class="ps">PS: PayPal Zahlungsart => Für Freunde und Familie</p>
-      <p class="version">Version: {{ appVersion }}</p>
-    </mat-card>
+        <p class="ps">PS: PayPal Zahlungsart => Für Freunde und Familie</p>
+        <p class="version">Version: {{ appVersion }}</p>
+      </mat-card>
   `,
-  styles: `    
+  styles: `
     .title {
       text-align: center;
 
@@ -111,40 +92,6 @@ import { version } from '../../package.json';
       margin: 0 0 0.5rem;
     }
 
-    // h4 {
-    //   margin-top: 0px;
-    // }
-
-    mat-form-field {
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-
-    .button-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin: 1rem 0;
-
-      button[mat-mini-fab] {
-        height: 40px;
-        width: 40px;
-        min-width: 40px;
-        font-size: 1.2rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      span {
-        display: flex;
-        justify-content: center;
-        min-width: 40px;
-        font-size: 1.2rem;
-      }
-    }
-
     button[mat-raised-button] {
       background-color: rgb(255, 196, 57);
       color: rgb(0, 0, 0);
@@ -191,19 +138,6 @@ import { version } from '../../package.json';
       50% { transform: scaleX(-1); }
     }
 
-    .summary-row {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin: 1rem 0 2rem;
-
-      .paypal-fee {
-        display: flex;
-        align-items: center;
-      }
-    }
-
     .usage-note {
       display: flex;
       align-items: flex-start;
@@ -235,33 +169,7 @@ import { version } from '../../package.json';
 export class App {
   appVersion = version;
 
-  paypalFixedFee = 0.39; // fixed PayPal fee in EUR
-  paypalPercentFee = 0.0249; // variable PayPal fee (2.49%)
-
-  quantity = signal(1);
-  // paypalFee = computed(() => {
-  //   const basePrice = this.quantity() * 6;
-  //   const total = (basePrice + this.paypalFixedFee) / (1 - this.paypalPercentFee);
-  //   return Math.round((total - basePrice) * 100) / 100;
-  // });
-  total = computed(() => {
-    const basePrice = this.quantity() * 6;
-    // return Math.round(((basePrice + this.paypalFixedFee) / (1 - this.paypalPercentFee)) * 100) / 100;
-    return basePrice;
-  });
-
   goToPayPal() {
-    const paypalLink = 'https://www.paypal.me/scherke59';
-    window.location.href = paypalLink;
-  }
-
-  // openPaypalFeeInfo() needs MatDialog + PaypalFeeInfoDialog (see paypal-fee-info-dialog.ts);
-  // removed to keep the bundle small while the fee display is disabled.
-
-  increment() {
-    this.quantity.update(q => q < 3 ? q + 1 : q);
-  }
-  decrement() {
-    this.quantity.update(q => q > 1 ? q - 1 : q);
+    window.location.href = 'https://www.paypal.me/scherke59';
   }
 }

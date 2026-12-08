@@ -2,7 +2,6 @@
 
 @use '@angular/material' as mat;
 @use './styles/fonts/' as *;
-@use './styles/mixins/' as *;
 @use './styles/theme-colors' as theme-colors;
 
 html {
@@ -27,4 +26,10 @@ body {
   margin: 0;
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
+}
+
+.cd-typography {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: Roboto, sans-serif;
 }

@@ -44,9 +44,5 @@ and is shown at the bottom of the page.
 The initial bundle is about 200 kB (≈50 kB transferred). To keep it small, only
 `MatCard` and `MatButton` are imported; there is no router and no icon font.
 
-The quantity selector and PayPal fee display are commented out in `app.ts`.
-To re-enable them, add back:
-
-- `MatIcon` and the icon font in `src/styles/fonts/_index.scss` (see git history),
-- `MatDialog` together with `paypal-fee-info-dialog.ts`,
-- `CurrencyPipe` and the `de` locale (`registerLocaleData` + `LOCALE_ID`) in `app.config.ts`.
+The former quantity selector, PayPal fee display (with info dialog) and the icon font
+were removed; they still exist in commit `e57a448` if they are needed again.
