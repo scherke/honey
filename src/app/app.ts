@@ -1,17 +1,11 @@
-import { Component, signal, computed, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
-import { MatCardModule } from '@angular/material/card';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatDialogModule, MatDialog } from '@angular/material/dialog';
-import { PaypalFeeInfoDialog } from './paypal-fee-info-dialog';
+import { Component, signal, computed } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
 import { version } from '../../package.json';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, MatButtonModule, MatInputModule, MatCardModule, MatFormFieldModule, MatIconModule, MatDialogModule],
+  imports: [MatButton, MatCard],
   template: `
       <mat-card>
         <div class="title">
@@ -49,7 +43,7 @@ import { version } from '../../package.json';
       </div> -->
       <button mat-raised-button (click)="goToPayPal()">
         weiter zu PayPal
-        <mat-icon iconPositionEnd>chevron_right</mat-icon>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>
       </button>
       <p class="ps">PS: PayPal Zahlungsart => Für Freunde und Familie</p>
       <p class="version">Version: {{ appVersion }}</p>
@@ -158,6 +152,15 @@ import { version } from '../../package.json';
       width: 100%;
     }
 
+    .chevron {
+      width: 18px;
+      height: 18px;
+      margin-left: 4px;
+      margin-right: -4px;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+
     .bee-drift {
       width: 64px;
       margin: 1rem auto;
@@ -230,7 +233,6 @@ import { version } from '../../package.json';
   `
 })
 export class App {
-  private dialog = inject(MatDialog);
   appVersion = version;
 
   paypalFixedFee = 0.39; // fixed PayPal fee in EUR
@@ -253,11 +255,8 @@ export class App {
     window.location.href = paypalLink;
   }
 
-  openPaypalFeeInfo() {
-    this.dialog.open(PaypalFeeInfoDialog, {
-      width: '420px'
-    });
-  }
+  // openPaypalFeeInfo() needs MatDialog + PaypalFeeInfoDialog (see paypal-fee-info-dialog.ts);
+  // removed to keep the bundle small while the fee display is disabled.
 
   increment() {
     this.quantity.update(q => q < 3 ? q + 1 : q);
